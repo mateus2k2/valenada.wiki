@@ -1,0 +1,5 @@
+- [Home](Home)
+- [Getting Started](Getting-Started)
+- **Devices**
+  - [Xiaomi S20+ (b108gl)](Rooting-the-S20-Plus)
+- [Local Control](Local-Control)
