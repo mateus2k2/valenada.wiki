@@ -21,4 +21,6 @@ For the record, cloud control is a dead end on this model. The cloud link is pin
 
 - **[Getting Started](Getting-Started)** — what you need and how the pieces fit.
 - **[Rooting the S20+](Rooting-the-S20-Plus)** — the full walkthrough.
+- **[How It Works](How-It-Works)** — why the cloud's a dead end, and the local way in.
 - **[Local Control](Local-Control)** — the daemon, web UI, Home Assistant, map.
+- **[Map](Map)** — how the app-quality map is captured and decrypted.
