@@ -27,7 +27,7 @@ python3 misc_toolkit.py build-console-okay stock_dump.bin rooted_dump.bin
 python3 misc_toolkit.py parse rooted_dump.bin   # confirm CRCs OK and debug/console present
 ```
 
-The byte layout — mblock and record headers, the CRC-16/BUYPASS spans, the exact offsets — is in the tool and in [docs/root-process.md](https://github.com/mateus2k2/valenada/blob/master/docs/root-process.md). That page also has a prompt you can paste into a coding agent with your dump attached, if you'd rather it do the patch.
+The byte layout — mblock and record headers, the CRC-16/BUYPASS spans, the exact offsets — is documented in the tool itself (`misc_toolkit.py`).
 
 ## 3. Flash back and boot
 
@@ -53,6 +53,43 @@ chmod 700 /mnt/milog/.ssh && chmod 600 /mnt/milog/.ssh/authorized_keys
 
 ## Photos and the full teardown
 
-Teardown, chip wiring, flashing shots and the UART pinout are in [docs/root-process.md](https://github.com/mateus2k2/valenada/blob/master/docs/root-process.md). Early recon notes are in [this gist](https://gist.github.com/breakneck-git/98b8c7abf4f74cddd9303271674e48b9).
+### Opening it up
+
+![Robot opened up](images/desmonstar/0.jpg)
+
+![Underside — the screws to remove (blue) and the internal debug connector (red)](images/desmonstar/3.jpg)
+
+### The board
+
+![Mainboard](images/desmonstar/1.jpg)
+
+![Board detail](images/desmonstar/2.jpg)
+
+![Board detail](images/desmonstar/4.jpg)
+
+![Board overview](images/intenro/board-overview.jpg)
+
+### Wiring and flashing the NAND
+
+The programmer here is a cheap CH341A with a SOP8 test clip (3.3 V — never 5 V on this chip):
+
+![CH341A programmer + SOP8 test clip](images/buy/Screenshot_248.jpg)
+
+![Chip / clip wiring](images/intenro/IMG_20261102_152559033_HDR.jpg)
+
+![Programming setup](images/intenro/IMG_20261102_152730561_HDR.jpg)
+
+![Reflashing the patched image](images/setup/IMG_20261201_204955069_HDR.jpg)
+
+### Debug connector (UART) pinout
+
+![Debug connector pinout — L1–L8 / R1–R8](images/intenro/IMG_20261102_154214583_HDR-copy.jpg)
+
+### Reference
+
+- Flash datasheet: [GD5F2GM7UE — DS-00820, Rev 1.5 (PDF)](images/DS-00820-GD5F2GM7UE-Rev1.5.pdf)
+- Early recon notes: [this gist](https://gist.github.com/breakneck-git/98b8c7abf4f74cddd9303271674e48b9)
+
+All recovered teardown/flashing photos live in [`images/`](images/) in this wiki (buy listings, more setup shots, the bottom model label).
 
 Next: [Local Control](Local-Control).
