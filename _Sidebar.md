@@ -5,6 +5,7 @@
 - [Rooting the S20+](Rooting-the-S20-Plus)
 - [How It Works](How-It-Works)
 - [Local Control](Local-Control)
+- [Wi-Fi Recovery](Wi-Fi-Recovery)
 - [Map](Map)
 
 ### Developer

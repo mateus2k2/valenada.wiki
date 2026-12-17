@@ -29,13 +29,14 @@ spans, the `type` must be 1 gotcha) is documented in
 [Reverse Engineering](Reverse-Engineering#the-misc-partition-root-confirmed-method).
 The CLI (Node) and the original Python reference produce byte-identical images.
 
-### Baked image
+### Installing Valenada
 
-Beyond rooting, the CLI can bake a **ready-to-run** image: rooted **and** with
-Valenada (daemon binary, boot hook, launcher, modified writable system files, the
-SSH key, the camera kernel module) installed into the writable `/data` region —
-flash it and it comes up on its own. The signed rootfs is never touched; only the
-unsigned `misc` and the writable UBIFS partitions are modified.
+The CLI **roots** the robot — it does not bake Valenada into the image. Once the
+rooted dump is flashed and you have a shell, Valenada itself (daemon binary, boot
+hook, launcher, SSH key, camera kernel module) is installed into the writable
+`/data` region over ADB/SSH — see [Installer](Installer). The signed rootfs is
+never touched; only the unsigned `misc` (for root) and the writable UBIFS `/data`
+(for Valenada) are modified.
 
 ## Flashing
 

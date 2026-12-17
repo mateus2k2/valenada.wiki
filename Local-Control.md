@@ -8,9 +8,32 @@ With a root shell you can run the local-control daemon: a from-scratch Rust reim
 
 The robot's own app talks plaintext MIOT JSON-RPC to `miio_client` over loopback TCP (`:54322`/`:54323`) — `miio_client` is just the cloud relay. The daemon kills the relay, takes the socket, and speaks the same protocol. No auth, no TLS, no cloud. Start/stop/dock, room clean, fan and water levels, operation mode, locate, consumables, statistics — all of it rides that channel.
 
+## Web UI features
+
+What the daemon and its web UI can do, all offline:
+
+- **Cleaning** — start / stop / return-to-dock; clean segments (rooms), zones, or
+  go-to a point; fan-speed, water and operation-mode presets.
+- **Map management** — switch, rename and reset the map; room editor (clean /
+  merge / split / rename); no-go zones and virtual walls.
+- **Live cleaning-progress card** — coverage % bar plus "now cleaning: `<room>`".
+- **Do Not Disturb** — quiet hours; also respected by Valenada's own timers.
+- **Timers** — run by Valenada (not the robot): weekday schedule, drag-and-drop
+  segment order, **per-segment cleaning config** (fan / water / clean-type / passes
+  per room), and **DND-aware**.
+- **Maintenance / status** — consumables, current + lifetime (total) statistics,
+  speaker test, carpet-sensor mode, child lock.
+- **Connectivity** — Wi-Fi configuration + network scan (and
+  [Wi-Fi Recovery](Wi-Fi-Recovery) AP mode), Home Assistant over MQTT.
+- **Camera** — live MJPEG stream (where the hardware has one).
+- **Quirks** — vendor tunables: cleaning passes, edge sweep, carpet detection,
+  resume-after-charge.
+- **Localisation** — Brazilian-Portuguese translation with a language switcher on
+  the Valenada Options page.
+
 ## Build it
 
-The daemon cross-compiles to ARMv7 (glibc, hard-float). From `valetudo-rs/`:
+The daemon cross-compiles to ARMv7 (glibc, hard-float). From `src/`:
 
 ```sh
 (cd crates/frontend && trunk build --release)
@@ -21,7 +44,7 @@ cargo zigbuild --release -p valetudo \
 
 You get one ~5 MB binary with the web UI baked in. It idles at about 5 MB of RAM.
 
-Toolchain: Rust plus the `arm-unknown-linux-gnueabihf` target, `cargo-zigbuild` + Zig, and `trunk` for the frontend. See `valetudo-rs/README.md`.
+Toolchain: Rust plus the `arm-unknown-linux-gnueabihf` target, `cargo-zigbuild` + Zig, and `trunk` for the frontend. See `src/README.md`.
 
 ## Install it
 
@@ -34,7 +57,7 @@ scp target/arm-unknown-linux-gnueabihf/release/valetudo root@<robot-ip>:/data/ru
 The config is a JSON file pointed at by `VALETUDO_CONFIG_PATH`. Set the web port, turn off `blockExternalAccess` so you can reach it over the LAN, and — for Home Assistant — fill in your MQTT broker host and credentials. Then run it:
 
 ```sh
-VALETUDO_CONFIG_PATH=/data/rusttest/valetudo.json setsid /data/rusttest/valetudo &
+VALETUDO_CONFIG_PATH=/data/rusttest/valetudo-ha.json setsid /data/rusttest/valetudo &
 ```
 
 Open `http://<robot-ip>:8080/`.
@@ -51,4 +74,4 @@ With MQTT configured, the daemon publishes Home Assistant autodiscovery: the rob
 
 The processed map the robot would upload to the cloud is intercepted, decrypted and drawn in the web UI — rooms, furniture, dock, live pose. The room layer carries segment IDs, so per-room clean, merge and rename work. (The occupancy grid — the fine wall detail — is separately encrypted at rest and not drawn yet.)
 
-Details: [docs/cloud-free-setup.md](https://github.com/mateus2k2/valenada/blob/master/docs/cloud-free-setup.md) and [docs/map-format.md](https://github.com/mateus2k2/valenada/blob/master/docs/map-format.md).
+Details: [How It Works](How-It-Works) and [Map Format](Map-Format).

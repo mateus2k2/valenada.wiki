@@ -32,13 +32,19 @@ cli/           per-robot NAND-root image tooling (see the CLI page)
 install/       per-robot on-robot install / configuration
 ```
 
+> **Naming:** the project is **Valenada**, but the daemon binary, its process name
+> and its config/paths are still named `valetudo` (e.g. `/data/rusttest/valetudo`,
+> `valetudo-ha.json`, `VALETUDO_CONFIG_PATH`) — a leftover of the Valetudo-port
+> origin. So a `valetudo` process on the robot is Valenada.
+
 ## Robot-trait + capability model
 
 The core defines a `ValetudoRobot` trait and a set of **capability** traits
 (BasicControl, FanSpeedControl, WaterUsageControl, OperationModeControl,
-MapSegmentation, MapSegmentEdit/Rename, ZoneCleaning, GoToLocation,
-CombinedVirtualRestrictions, DoNotDisturb, SpeakerVolume, VoicePackManagement,
-WifiConfiguration, ConsumableMonitoring, CurrentStatistics, Locate,
+MapSegmentation, MapSegmentEdit/Rename, MapReset, ZoneCleaning, GoToLocation,
+CombinedVirtualRestrictions, DoNotDisturb, SpeakerVolume, SpeakerTest,
+CarpetSensorModeControl, VoicePackManagement, WifiConfiguration, WifiScan, Quirks,
+ConsumableMonitoring, CurrentStatistics, TotalStatistics, Locate,
 ManualControl, MappingPass, MapSnapshot, …). Each capability registers an HTTP
 router, so the Valetudo frontend talks to the same REST surface it expects.
 
@@ -79,7 +85,8 @@ swappable CA store. Swapping every embedded CA in `miio_client` changed nothing
 loopback IPC makes TLS/pinning/MJAC entirely moot.
 
 To keep the cloud and OTAs quiet, the daemon bind-mounts `/etc/hosts` from a
-writable copy that points `*.io.mi.com` at `127.0.0.1` (bind-mount because the
+writable copy that points the Xiaomi cloud/OTA endpoints (`ot.io.mi.com`,
+`ott.io.mi.com`, `api.io.mi.com`) at `127.0.0.1` (bind-mount because the
 rootfs is read-only). Blocking the cloud also stops cleans from stalling once
 `_sync` map-object uploads are emulated (see [Map Format](Map-Format)).
 

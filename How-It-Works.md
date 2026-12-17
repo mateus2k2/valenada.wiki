@@ -17,7 +17,7 @@ The daemon kills the stock relay, binds those two sockets, and answers the hands
 - Takes the loopback control sockets and speaks MIOT to the app.
 - Serves the web UI + API at `http://<robot-ip>:8080/`.
 - Bridges to your MQTT broker in the shape Home Assistant expects.
-- Blocks the real cloud with an `/etc/hosts` bind-mount sending `*.mi.com` to `127.0.0.1` (bind-mount, because the rootfs is read-only).
+- Blocks the real cloud with an `/etc/hosts` bind-mount sending the Xiaomi cloud/OTA endpoints (`ot.io.mi.com`, `ott.io.mi.com`, `api.io.mi.com`) to `127.0.0.1` (bind-mount, because the rootfs is read-only).
 - Captures and renders the map (below).
 
 See [Local Control](Local-Control) to build and install it.

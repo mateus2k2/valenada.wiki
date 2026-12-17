@@ -30,6 +30,18 @@ the SSH key, loads the module, launches the daemon with
 `VALETUDO_CONFIG_PATH=/data/rusttest/valetudo-ha.json`, and is idempotent
 (don't double-launch).
 
+Each boot it also:
+
+- Bind-mounts the `miiot_server.sh` wrapper over the read-only
+  `/usr/bin/miiot_server.sh`, so the two physical buttons' Wi-Fi reset enters
+  Valenada's own setup hotspot instead of the stock Mi-Home `aw_ap001` flow (see
+  [Wi-Fi Recovery](Wi-Fi-Recovery)). Bind-mounts don't survive a reboot, so this
+  is re-applied every boot.
+- Runs a **camera heal-reboot**: if the GC0406 sensor lost an i2c boot-probe race
+  and `/dev/video0` never appeared, it reboots once to re-run the probe — guarded
+  (boot window only, max 2 attempts) so a genuinely dead camera can never loop the
+  robot.
+
 ## Files installed
 
 | path | purpose |
@@ -38,6 +50,9 @@ the SSH key, loads the module, launches the daemon with
 | `/data/rusttest/valetudo-ha.json` | config (web port, MQTT/HA) |
 | `/data/rusttest/r8frame.ko` | camera frame-delivery kernel module |
 | `/data/rusttest/vkeep` | V4L2 keep-streaming helper (docked camera mode) |
+| `/data/rusttest/valenada-ap.sh` | standalone Wi-Fi setup-hotspot bring-up (recovery fallback) |
+| `/data/rusttest/miiot_server.sh` | wrapper that reroutes the two-button Wi-Fi reset to Valenada's hotspot |
+| `/data/rusttest/miiot_server.orig.sh` | the stock `miiot_server.sh` (kept for pass-through) |
 | `/data/rusttest/authorized_keys` | persistent SSH public key source |
 | `/data/etc/hosts` | cloud/OTA redirect (bind-mounted over `/etc/hosts`) |
 | `/mnt/ulog_debug/ulogdebug.conf` | the boot hook |
