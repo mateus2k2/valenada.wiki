@@ -59,8 +59,22 @@ real byte-rate across bauds (a live UART scales with baud, noise doesn't), decod
 line while probing pins, tail a boot log, loopback-test the adapter, and a CLAHE /
 flat-field enhancer for reading the flash chip's part markings.
 
+Run `setup_env.sh` once to create a local `.venv` with pyserial (the serial
+scripts assume the adapter is `/dev/ttyUSB0`); the enhancer additionally needs
+OpenCV + NumPy, installed separately. The shell scripts locate themselves, so
+you can run them from any directory — the venv and `logs/` are created alongside
+the scripts.
+
 ## Token extractor
 
-A helper to decrypt a Xiaomi cloud/miio device token, for the cloud-token control
-path (e.g. Home Assistant's `xiaomi_miio`). **Not** needed for the local loopback
-daemon, which is unauthenticated.
+A helper to log in to the Xiaomi cloud and list every device on the account with
+its **miio token**, local IP, MAC, model and (for BLE devices) beacon key — for the
+cloud-token control path (e.g. Home Assistant's `xiaomi_miio`), or to seed a token
+before rooting. **Not** needed for the local loopback daemon, which is
+unauthenticated.
+
+It supports password or QR-code login (handling captcha and email 2FA), and a
+non-interactive mode (`-ni -u <user> -p <pass>`) that can write the results to
+JSON with `-o`. The output contains live device tokens — keep it secret and don't
+commit it. It bundles Piotr Machowski's
+[Xiaomi Cloud Tokens Extractor](https://github.com/PiotrMachowski/Xiaomi-cloud-tokens-extractor).
