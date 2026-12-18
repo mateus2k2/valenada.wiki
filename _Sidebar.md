@@ -12,6 +12,7 @@
 
 - [Architecture](Architecture)
 - [Reverse Engineering](Reverse-Engineering)
+- [Zone & Go-To Investigation](Zone-and-Go-To-Investigation)
 - [MIOT and Local Control](MIOT-and-Local-Control)
 - [Map Format](Map-Format)
 - [Camera](Camera)
